@@ -1,0 +1,9 @@
+Claim,Correction,Evidence,Error Type
+"The raw file contains 20,702 orders.","20,702 is the raw row count, not the clean order count. After removing 240 duplicates and 30 test records, 20,432 rows remain.",len(raw_data) = 20702; len(orders) = 20432,Data quality / misleading count
+"Mumbai has 3,380 delivered orders.","Mumbai has 9,947 delivered orders.",delivered_data[delivered_data['city']=='Mumbai'].shape[0],Incorrect calculation
+Customer satisfaction is 4.2/5.,Customer satisfaction cannot be calculated because no satisfaction column exists.,'customer_satisfaction' not in orders.columns,Unsupported metric
+Average delivery of 7.7 minutes means almost every order meets the promise.,"Average delivery is 7.6798 minutes, but only 84.2555% of delivered orders meet the 10-minute SLA.",16659 / 19772 * 100 = 84.2555%,Incorrect interpretation
+The fastest delivery was 1.0 minute.,The minimum recorded delivery time is 2.6 minutes.,delivered_data['delivery_minutes'].min(),Incorrect figure
+"Compliance fell from 86.5% to 81.3%, a 12-point drop.","Compliance fell from 86.5073% to 81.2589%, a decline of 5.2484 percentage points.",86.5073 - 81.2589 = 5.2484,Incorrect calculation
+Late deliveries were caused by rider shortages.,The cause cannot be established because rider and staffing information is unavailable.,No rider or staffing columns in orders.columns,Unsupported causal claim
+Delays are skyrocketing everywhere and the worst cluster should be closed.,"Performance varies by cluster. Whitefield is a clear Bengaluru outlier, while Mumbai cluster rates are closely grouped. Closure is not justified by this analysis.",Whitefield compliance = 74.4552%; Mumbai cluster compliance ranges from 83.4254% to 83.7153%.,Overgeneralisation / unsupported recommendation
