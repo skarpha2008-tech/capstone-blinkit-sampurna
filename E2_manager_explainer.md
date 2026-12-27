@@ -1,7 +1,6 @@
-
 # Understanding the 10-Minute Delivery SLA
 
-Our overall SLA compliance is 84.2555%. This means that approximately 84 out of every 100 delivered orders were completed within 10 minutes. The target is 90%, so performance is below the required level.
+Our overall SLA compliance is 84.2555% (16,659 of 19,772 delivered orders). This means that approximately 84 out of every 100 delivered orders were completed within 10 minutes. The target is 90%, leaving a gap of 5.7445 percentage points.
 
 The average delivery time is 7.6798 minutes, which is below 10 minutes. However, an average does not mean every order meets the promise. Some orders take longer than 10 minutes, which reduces SLA compliance.
 
