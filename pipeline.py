@@ -1,4 +1,4 @@
-```python
+
 import os
 import pandas as pd
 
@@ -170,4 +170,4 @@ if __name__ == "__main__":
 
     print("\nCleaned data saved successfully.")
     print(CLEAN_FILE)
-```
+
