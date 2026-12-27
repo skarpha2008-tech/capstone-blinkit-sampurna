@@ -1,4 +1,3 @@
-
 # Decision Memo: 10-Minute Delivery SLA
 
 **To:** Regional Operations Director  
@@ -12,13 +11,17 @@ Approve focused operational reviews of the Evening period, Bengaluru–Whitefiel
 
 Overall SLA compliance is 84.2555% (16,659 of 19,772 delivered orders), below the 90% target.
 
+The operational benchmark is 90% SLA compliance, leaving an overall performance gap of 5.7445 percentage points.
+
 ## Evidence
 
-| Bottleneck pattern | Delivered orders | SLA compliance | Comparison |
+| **Bottleneck pattern** | **Delivered orders** | **SLA compliance** | **Comparison** |
 |---|---:|---:|---|
 | Evening | 7,387 | 70.2586% | Other day-parts: 92.1915%–92.8875% |
 | Bengaluru–Whitefield | 2,478 | 74.4552% | Other Bengaluru clusters: 88.3138%–88.5253% |
 | Mumbai–Fruits & Vegetables | 1,968 | 74.3394% | Other Mumbai categories: 85.8880% (6,853 / 7,979) |
+
+Ice Cream & Frozen appears to be a weak category overall, but its comparison with Grocery & Staples outside Evening shows no statistically clear difference (95% confidence interval for the mean delivery-time gap: -0.2451 to 0.0241 minutes). This suggests that its apparent weakness is concentrated in the Evening period rather than consistently present throughout the day.
 
 ## Recommendation
 
