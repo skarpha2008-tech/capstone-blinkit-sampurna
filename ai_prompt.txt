@@ -5,7 +5,7 @@ CONTEXT:
 The dataset contains orders_raw.csv and dark_stores.csv. Orders include order_id, customer_id, store_id, order_ts, category, items, order_value_inr, distance_km, delivery_minutes and status. Store data contains store_id, city and cluster. Status values include delivered and cancelled. An order is on time when delivery_minutes <= 10.
 
 CONSTRAINTS:
-Use only the supplied columns. Do not invent missing information or assume causes of delays. Compute all metrics using code. Identify assumptions clearly and state when a metric cannot be calculated from the available data.
+Use only the supplied columns. Do not invent missing information or assume causes of delays. Compute all metrics using Python code. Identify assumptions clearly and state when a metric cannot be calculated from the available data.
 
 FORMAT:
-Report the date range, row count, column names and data types, missing values, duplicates, invalid records and status counts. Include three headline findings with supporting calculations and list questions that should be asked of the data owner.
+Report the date range, row count, every column with its data type, missing values, duplicates, invalid records and status counts. Include three headline findings with supporting calculations, the Python code used and its output, and questions that should be asked of the data owner.
