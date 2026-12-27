@@ -1,4 +1,4 @@
-```python
+
 import pandas as pd
 import numpy as np
 
@@ -437,4 +437,4 @@ print(weekly_results.round(4).to_string(index=False))
 
 
 print("\nAnalysis completed successfully.")
-```
+
