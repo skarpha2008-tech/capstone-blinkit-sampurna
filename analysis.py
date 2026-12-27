@@ -119,6 +119,7 @@ def compare_groups(name, group1, group2):
         "Includes zero": lower <= 0 <= upper
     }
 
+# Five B5 comparisons
 comparisons = [
     compare_groups(
         "Evening vs other day-parts",
@@ -136,6 +137,18 @@ comparisons = [
              (data["category"] == "Fruits & Vegetables")],
         data[(data["city"] == "Mumbai") &
              (data["category"] != "Fruits & Vegetables")]
+    ),
+    compare_groups(
+        "Ice Cream & Frozen vs Grocery & Staples (all hours)",
+        data[data["category"] == "Ice Cream & Frozen"],
+        data[data["category"] == "Grocery & Staples"]
+    ),
+    compare_groups(
+        "Ice Cream & Frozen vs Grocery & Staples (outside Evening)",
+        data[(data["category"] == "Ice Cream & Frozen") &
+             (data["day_part"] != "Evening")],
+        data[(data["category"] == "Grocery & Staples") &
+             (data["day_part"] != "Evening")]
     )
 ]
 
