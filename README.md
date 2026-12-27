@@ -29,11 +29,11 @@ The cleaned dataset was saved as `orders_clean.csv`.
 
 ## A2. KPI Definition
 
-**KPI:** 10-Minute Delivery SLA Compliance
+**KPI: 10-Minute Delivery SLA Compliance**
 
-**Definition:** Percentage of delivered orders completed within 10 minutes.
+Definition: Percentage of delivered orders completed within 10 minutes.
 
-**Formula:**
+Formula:
 
 SLA Compliance = (On-time delivered orders / Total delivered orders) × 100
 
@@ -174,21 +174,24 @@ The category weakness is therefore strongly concentrated in Evening rather than 
 Excess late orders are calculated relative to the overall late-delivery rate.
 
 | Rank | Pattern | Orders | Late orders | SLA compliance | Excess late orders |
-|---:|---|---:|---:|---:|---:|
+|---|---|---:|---:|---:|---:|
 | 1 | Evening | 7,387 | 2,197 | 70.2586% | 1,033.9547 |
 | 2 | Bengaluru – Whitefield | 2,478 | 633 | 74.4552% | 242.8516 |
 | 3 | Mumbai – Fruits & Vegetables | 1,968 | 505 | 74.3394% | 195.1485 |
 
 ### Interpretation and hypotheses
 
-1. **Evening:** The largest bottleneck, with 7,387 orders and 70.2586% compliance.  
-   **Hypothesis:** Higher evening order concentration or workload may contribute to delays. Staffing and workload measurements are unavailable.
+1. **Evening:** The largest bottleneck, with 7,387 orders and 70.2586% compliance.
 
-2. **Bengaluru – Whitefield:** Compliance is 74.4552%.  
-   **Hypothesis:** Local delivery conditions or store-level operational constraints may contribute. These factors are not directly measured.
+   Hypothesis: Higher evening order concentration or workload may contribute to delays. Staffing and workload measurements are unavailable.
 
-3. **Mumbai – Fruits & Vegetables:** Compliance is 74.3394%.  
-   **Hypothesis:** Product handling or preparation requirements may contribute. The dataset does not measure these processes.
+2. **Bengaluru – Whitefield:** Compliance is 74.4552%.
+
+   Hypothesis: Local delivery conditions or store-level operational constraints may contribute. These factors are not directly measured.
+
+3. **Mumbai – Fruits & Vegetables:** Compliance is 74.3394%.
+
+   Hypothesis: Product handling or preparation requirements may contribute. The dataset does not measure these processes.
 
 Excess late orders are a benchmark-based calculation, not a directly observed count of additional delayed orders.
 
@@ -304,22 +307,22 @@ The course-provided SQLite example was also executed unchanged and returned 20,4
 
 ## E1. Decision Memo
 
-**Decision required:** Approve focused operational reviews of Evening performance, Bengaluru–Whitefield and Mumbai Fruits & Vegetables.
+Decision required: Approve focused operational reviews of Evening performance, Bengaluru–Whitefield and Mumbai Fruits & Vegetables.
 
-**What we found:** Overall compliance is 84.2555%, below the 90% target.
+What we found: Overall compliance is 84.2555%, below the 90% target.
 
-**Evidence:** The three leading bottleneck patterns are Evening (70.2586%), Bengaluru–Whitefield (74.4552%) and Mumbai Fruits & Vegetables (74.3394%).
+Evidence: The three leading bottleneck patterns are Evening (70.2586%), Bengaluru–Whitefield (74.4552%) and Mumbai Fruits & Vegetables (74.3394%).
 
-**Recommendations:**
+Recommendations:
 
 - Review Evening order flow and dispatch processes. Owner: City Operations Heads. Due: 4 January 2027.
 - Investigate Bengaluru–Whitefield conditions. Owner: Bengaluru City Operations Head. Due: 4 January 2027.
 - Examine Mumbai Fruits & Vegetables processes. Owner: Mumbai City Operations Head. Due: 6 January 2027.
 - Monitor weekly SLA performance. Owner: Data Team. Due: 8 January 2027.
 
-**Next steps:** Review operational records, identify measurable causes, assign corrective actions and monitor weekly results.
+Next steps: Review operational records, identify measurable causes, assign corrective actions and monitor weekly results.
 
-**Limitations:** The dataset is synthetic and lacks rider, staffing, traffic and preparation-time fields. Causes remain unknown; hypotheses require operational validation.
+Limitations: The dataset is synthetic and lacks rider, staffing, traffic and preparation-time fields. Causes remain unknown; hypotheses require operational validation.
 
 The full memo is available in `E1_decision_memo.md`.
 
@@ -374,7 +377,7 @@ The project includes:
 - Decision memo, manager explainer and technical extension interpretation.
 - Supporting CSV datasets and audit outputs.
 
-The original `make_data.py` generates the synthetic raw orders and dark-store datasets. `clean.py` processes these files to create `orders_clean.csv`. The pipeline and analysis scripts then use the cleaned dataset.
+The original `make_data.py` generates the synthetic raw orders and dark-store datasets. `clean.py` processes these files to create `orders_clean.csv`. Independently, `pipeline.py` reads the raw files and performs the cleaning steps again through its `clean(raw, stores)` function. It then checks reconciliation, produces SLA summaries and saves its cleaned output as `orders_clean.csv`. The `analysis.py` script reads the cleaned dataset for the detailed analysis.
 
 The original course-provided SQLite code was preserved and executed unchanged.
 
